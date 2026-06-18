@@ -1,0 +1,29 @@
+services:
+  mysqldb:
+    image: mysql:8.0
+    container_name: online_mysql_container
+    restart: always
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ONLINE_MART
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  springboot-app:
+    build: .
+    container_name: online_app_container
+    ports:
+      - "8080:8080"
+    restart: always
+    depends_on:
+      - mysqldb
+    environment:
+      DB_HOST: mysqldb
+      DB_NAME: ONLINE_MART
+      DB_USER: root
+      DB_PASS: root
+
+volumes:
+  mysql_data:
